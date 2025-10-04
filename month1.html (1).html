@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection Cards - Month 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .week-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .week-btn {
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .week-btn:hover {
+            background: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+        
+        .week-btn.active {
+            background: white;
+            color: #667eea;
+        }
+        
+        .card-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-category {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-number {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .card-question {
+            font-size: 1.8em;
+            color: #333;
+            line-height: 1.4;
+            margin: 20px 0;
+        }
+        
+        .card-prompt {
+            font-size: 1em;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .progress {
+            text-align: center;
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .deck-info {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .deck-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .shuffle-btn {
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .card-question {
+                font-size: 1.4em;
+            }
+            
+            .card {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Connection Cards</h1>
+            <p id="monthTitle">Month 1: Deep Connection Foundations</p>
+        </div>
+        
+        <div class="week-selector">
+            <button class="week-btn active" onclick="selectWeek(0)">Week 1</button>
+            <button class="week-btn" onclick="selectWeek(1)">Week 2</button>
+            <button class="week-btn" onclick="selectWeek(2)">Week 3</button>
+            <button class="week-btn" onclick="selectWeek(3)">Week 4</button>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="shuffle-btn" onclick="shuffleCards()">🔀 Shuffle Deck</button>
+        </div>
+        
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="card-category" id="category"></div>
+                <div class="card-number" id="cardNumber"></div>
+                <div class="card-question" id="question"></div>
+                <div class="card-prompt" id="prompt"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="previousCard()">← Previous</button>
+            <button class="btn-next" onclick="nextCard()">Next →</button>
+        </div>
+        
+        <div class="progress" id="progress"></div>
+        
+        <div class="deck-info" id="weekInfo">
+            <h3>💡 How to Use These Cards</h3>
+            <p>Set aside 20-30 minutes together. Take turns drawing cards. The person answering gets full time to share without interruption. Listen with curiosity, not judgment.</p>
+        </div>
+    </div>
+
+    <script>
+        const allWeeks = [
+            // WEEK 1: Getting to Know Each Other Deeper
+            {
+                title: "Week 1: Getting to Know Each Other Deeper",
+                info: "Explore the layers beneath the surface. These questions help you discover parts of each other you may not know yet.",
+                cards: [
+                    { category: "Deep Questions", question: "What's a dream you had as a child that you've never told me about?", prompt: "Share why this dream mattered to you and what happened to it." },
+                    { category: "Understanding Each Other", question: "When do you feel most loved by me?", prompt: "Describe a specific moment or action that makes you feel truly seen." },
+                    { category: "Past & Growth", question: "What's something from your past that still influences how you show up in our relationship?", prompt: "This could be from family, past relationships, or childhood experiences." },
+                    { category: "Emotional Intimacy", question: "What's a fear you have about our future together?", prompt: "Be vulnerable. Share what worries you and why." },
+                    { category: "Deep Questions", question: "If you could change one thing about how we communicate, what would it be?", prompt: "Think about what would help you feel more heard or understood." },
+                    { category: "Values & Beliefs", question: "What does 'home' mean to you, and do you feel that with me?", prompt: "Describe the feeling or qualities that make something feel like home." },
+                    { category: "Understanding Each Other", question: "What's something I do that makes you feel safe enough to be yourself?", prompt: "Think about the small or big things that create that safety." },
+                    { category: "Dreams & Future", question: "What's one adventure or experience you want us to share in the next year?", prompt: "Don't hold back - what would make your heart sing?" },
+                    { category: "Emotional Intimacy", question: "When was the last time you felt truly proud of me?", prompt: "Share what you noticed and why it mattered to you." },
+                    { category: "Deep Questions", question: "What's a part of yourself you're still learning to accept?", prompt: "How can I support you in that journey?" },
+                    { category: "Past & Growth", question: "What's the biggest lesson a past relationship taught you?", prompt: "How has that shaped what you need in our relationship?" },
+                    { category: "Understanding Each Other", question: "What's your love language, and can you give me an example of when I've spoken it perfectly?", prompt: "Help me understand how to love you better." },
+                    { category: "Values & Beliefs", question: "What does loyalty mean to you in a relationship?", prompt: "Share what actions or behaviors define loyalty for you." },
+                    { category: "Emotional Intimacy", question: "What's something you've been wanting to tell me but haven't found the words for?", prompt: "This is a safe space. Take your time." },
+                    { category: "Dreams & Future", question: "If money wasn't an issue, how would you want our life to look in 5 years?", prompt: "Paint me a picture of your ideal future together." },
+                    { category: "Deep Questions", question: "What's a sacrifice you've made for our relationship that I might not know about?", prompt: "Share how you felt about making that choice." },
+                    { category: "Understanding Each Other", question: "What does 'quality time' look like for you?", prompt: "Describe what makes time together feel meaningful versus just being in the same room." },
+                    { category: "Past & Growth", question: "What's the most significant way you've grown since we've been together?", prompt: "How have I contributed to that growth?" },
+                    { category: "Emotional Intimacy", question: "When have you felt most distant from me, and what helped bring us back together?", prompt: "Reflect on what created the distance and what repaired it." },
+                    { category: "Values & Beliefs", question: "What tradition or ritual would you love for us to create together?", prompt: "Think about daily, weekly, or yearly rituals that would deepen our bond." }
+                ]
+            },
+            
+            // WEEK 2: Understanding Love Languages
+            {
+                title: "Week 2: Understanding Love Languages",
+                info: "Discover how you each give and receive love. Understanding this can transform your relationship.",
+                cards: [
+                    { category: "Words of Affirmation", question: "What's a compliment or affirmation from me that you still remember?", prompt: "Why did those specific words impact you so deeply?" },
+                    { category: "Quality Time", question: "Describe your perfect day spent together with no distractions.", prompt: "What activities would we do, and what would make it feel special?" },
+                    { category: "Physical Touch", question: "What kind of physical touch makes you feel most connected to me?", prompt: "Is it holding hands, hugs, cuddling, or something else?" },
+                    { category: "Acts of Service", question: "What's something I've done for you that made you feel truly cared for?", prompt: "Share why that act of service was meaningful to you." },
+                    { category: "Receiving Gifts", question: "What's the most thoughtful gift you've ever received from anyone, and why?", prompt: "What made it thoughtful beyond the physical item?" },
+                    { category: "Love Languages", question: "How did your parents show love to each other and to you?", prompt: "How has that influenced what you need in our relationship?" },
+                    { category: "Words of Affirmation", question: "What do you need to hear from me more often?", prompt: "Be specific about the words or phrases that would mean the most." },
+                    { category: "Quality Time", question: "When we're together, what makes you feel like you have my full attention?", prompt: "What behaviors show you that I'm truly present?" },
+                    { category: "Physical Touch", question: "Are there times you need more physical affection or less?", prompt: "Help me understand your comfort levels and boundaries." },
+                    { category: "Acts of Service", question: "What daily task or chore would you love for me to take over?", prompt: "Why would that specific thing make your life easier?" },
+                    { category: "Receiving Gifts", question: "Do you prefer planned gifts or spontaneous surprises?", prompt: "Share what makes gifts feel special to you." },
+                    { category: "Love Languages", question: "What's one way I could show love that would make you feel instantly cherished?", prompt: "Walk me through exactly what that would look like." },
+                    { category: "Words of Affirmation", question: "What's something you wish I would acknowledge or appreciate about you more?", prompt: "Be honest about what goes unnoticed." },
+                    { category: "Quality Time", question: "What's your ideal frequency for date nights or quality time together?", prompt: "How can we protect that time from distractions?" },
+                    { category: "Physical Touch", question: "How do you like to be comforted when you're stressed or upset?", prompt: "Do you want touch, space, or something specific?" },
+                    { category: "Acts of Service", question: "What's a way I could support you during your busiest or most stressful times?", prompt: "Think about practical things that would ease your burden." },
+                    { category: "Receiving Gifts", question: "What small gesture or gift would brighten your regular day?", prompt: "It doesn't have to be expensive - what would make you smile?" },
+                    { category: "Love Languages", question: "On a scale of 1-10, how well do you think I understand your love language?", prompt: "What would get us closer to a 10?" },
+                    { category: "Mixed Languages", question: "Which love language do you think you're best at giving?", prompt: "Which one do you struggle with most?" },
+                    { category: "Love Languages", question: "How can we both stretch to speak each other's love language better?", prompt: "What would that look like in daily life?" }
+                ]
+            },
+            
+            // WEEK 3: Childhood & Family Stories
+            {
+                title: "Week 3: Childhood & Family Stories",
+                info: "Our childhood shapes who we are. These questions help you understand each other's origins and family dynamics.",
+                cards: [
+                    { category: "Childhood Memories", question: "What's your earliest childhood memory?", prompt: "What emotions or sensations do you remember from that moment?" },
+                    { category: "Family Dynamics", question: "What role did you play in your family growing up?", prompt: "Were you the peacemaker, rebel, caretaker, or something else?" },
+                    { category: "Childhood Wounds", question: "What's something from childhood you wish had been different?", prompt: "How do you think that experience affects you today?" },
+                    { category: "Happy Memories", question: "What's your happiest memory from growing up?", prompt: "Who was there, and what made it so special?" },
+                    { category: "Family Relationships", question: "Which family member were you closest to as a child?", prompt: "What about that relationship made you feel safe or understood?" },
+                    { category: "Childhood Dreams", question: "What did you want to be when you grew up?", prompt: "Do you still carry any part of that dream with you?" },
+                    { category: "Family Traditions", question: "What's a family tradition from childhood you want to continue or never repeat?", prompt: "Explain why it matters to you either way." },
+                    { category: "Lessons Learned", question: "What's the most valuable lesson your parents or caregivers taught you?", prompt: "How do you see that showing up in your life now?" },
+                    { category: "Childhood Struggles", question: "What was hardest for you as a child?", prompt: "Share how you coped with that difficulty." },
+                    { category: "Sibling Relationships", question: "If you have siblings, what's your relationship like with them now?", prompt: "How has it changed since childhood?" },
+                    { category: "School Years", question: "What were you like in school?", prompt: "Were you quiet, outgoing, studious, rebellious?" },
+                    { category: "First Experiences", question: "What's a 'first' you remember vividly from childhood?", prompt: "First day of school, first best friend, first heartbreak?" },
+                    { category: "Family Communication", question: "How did your family handle conflict or difficult emotions?", prompt: "Do you notice yourself repeating or rejecting those patterns?" },
+                    { category: "Childhood Fears", question: "What were you afraid of as a child?", prompt: "Have you overcome that fear or does it still affect you?" },
+                    { category: "Parental Influence", question: "What trait from your parents do you see in yourself?", prompt: "Is it something you're proud of or trying to change?" },
+                    { category: "Childhood Freedom", question: "What did freedom look like for you as a child?", prompt: "Running outside, reading alone, playing with friends?" },
+                    { category: "Family Values", question: "What was most important to your family growing up?", prompt: "Education, religion, hard work, fun, something else?" },
+                    { category: "Turning Points", question: "What moment in your childhood changed who you are today?", prompt: "It could be big or small, but it shifted something in you." },
+                    { category: "Childhood Comfort", question: "What or who made you feel safe and loved as a child?", prompt: "A person, place, activity, or object?" },
+                    { category: "Family Legacy", question: "What do you want to carry forward from your family, and what do you want to leave behind?", prompt: "Think about patterns, values, and ways of being." }
+                ]
+            },
+            
+            // WEEK 4: Values & Beliefs Alignment
+            {
+                title: "Week 4: Values & Beliefs Alignment",
+                info: "Understanding each other's core values and beliefs creates a foundation for lasting connection.",
+                cards: [
+                    { category: "Core Values", question: "What are your top three non-negotiable values in life?", prompt: "Why are these particular values so important to you?" },
+                    { category: "Spiritual Beliefs", question: "What role does spirituality or faith play in your life?", prompt: "Has this changed over time, and how?" },
+                    { category: "Life Philosophy", question: "What do you believe is the purpose of life?", prompt: "What gives your life meaning?" },
+                    { category: "Relationship Values", question: "What does commitment mean to you?", prompt: "How do you demonstrate commitment in our relationship?" },
+                    { category: "Money & Success", question: "What does success look like to you?", prompt: "Is it financial, relational, personal growth, or something else?" },
+                    { category: "Family Values", question: "What values do you want to pass on to the next generation?", prompt: "Whether or not we have children, what matters most to you?" },
+                    { category: "Personal Growth", question: "Do you believe people can truly change?", prompt: "Share an example from your own life or someone you know." },
+                    { category: "Work-Life Balance", question: "How important is career success compared to personal relationships?", prompt: "Where do you draw the line?" },
+                    { category: "Community & Service", question: "What responsibility do you feel to help others or contribute to society?", prompt: "How does that show up in your life?" },
+                    { category: "Forgiveness", question: "What does forgiveness mean to you?", prompt: "Are there things that are unforgivable, or can everything be forgiven?" },
+                    { category: "Honesty & Truth", question: "Is it ever okay to lie to protect someone's feelings?", prompt: "Where do you draw the line between honesty and kindness?" },
+                    { category: "Freedom vs Security", question: "Do you value freedom and adventure or stability and security more?", prompt: "How has that influenced your life choices?" },
+                    { category: "Life Experiences", question: "Do you believe everything happens for a reason?", prompt: "How does this belief shape how you handle challenges?" },
+                    { category: "Personal Boundaries", question: "What boundaries are most important to you in relationships?", prompt: "What happens when those boundaries are crossed?" },
+                    { category: "Time & Priorities", question: "If you had one extra hour every day, what would you do with it?", prompt: "What does that reveal about your priorities?" },
+                    { category: "Grief & Loss", question: "What do you believe happens after we die?", prompt: "How does that belief affect how you live now?" },
+                    { category: "Conflict Resolution", question: "Do you believe in fighting for a relationship or knowing when to let go?", prompt: "What does 'fighting for it' mean to you?" },
+                    { category: "Personal Responsibility", question: "To what extent do you believe we create our own reality?", prompt: "How much is within our control versus circumstance?" },
+                    { category: "Tradition vs Progress", question: "Do you lean more toward honoring tradition or creating new ways?", prompt: "Can you give an example of how this shows up for you?" },
+                    { category: "Values Alignment", question: "Where do you feel our values align perfectly, and where do they differ?", prompt: "How can we honor both our shared and different values?" }
+                ]
+            }
+        ];
+
+        let currentWeek = 0;
+        let currentCard = 0;
+        let currentDeck = [...allWeeks[0].cards];
+
+        function selectWeek(weekIndex) {
+            currentWeek = weekIndex;
+            currentCard = 0;
+            currentDeck = [...allWeeks[weekIndex].cards];
+            
+            document.querySelectorAll('.week-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === weekIndex);
+            });
+            
+            document.getElementById('monthTitle').textContent = allWeeks[weekIndex].title;
+            document.getElementById('weekInfo').innerHTML = `<h3>💡 ${allWeeks[weekIndex].title}</h3><p>${allWeeks[weekIndex].info}</p>`;
+            
+            displayCard();
+        }
+
+        function displayCard() {
+            const card = currentDeck[currentCard];
+            document.getElementById('category').textContent = card.category;
+            document.getElementById('question').textContent = card.question;
+            document.getElementById('prompt').textContent = card.prompt;
+            document.getElementById('cardNumber').textContent = `${currentCard + 1}/${currentDeck.length}`;
+            document.getElementById('progress').textContent = `Card ${currentCard + 1} of ${currentDeck.length} • ${allWeeks[currentWeek].title}`;
+        }
+
+        function nextCard() {
+            currentCard = (currentCard + 1) % currentDeck.length;
+            displayCard();
+        }
+
+        function previousCard() {
+            currentCard = (currentCard - 1 + currentDeck.length) % currentDeck.length;
+            displayCard();
+        }
+
+        function shuffleCards() {
+            for (let i = currentDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
+            }
+            currentCard = 0;
+            displayCard();
+        }
+
+        displayCard();
+    </script>
+</body>
+</html>
